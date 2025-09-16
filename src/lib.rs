@@ -2,7 +2,7 @@
 ///! Scalar and Vectorised version of:
 ///!
 ///! * Black scholes
-///! * Greeks  
+///! * Greeks
 ///! * Binomial
 ///! * Implied vol
 ///! * Implied Interest rates
@@ -19,7 +19,11 @@
 ///!
 ///! Compared to a serialised version of around 1800ms
 pub mod bs;
-mod bs_f32x8_;
-pub mod bs_single;
-pub use bs::*;
-pub use bs_single::*;
+mod num;
+mod simd;
+mod bs_single;
+pub use bs::{
+    bs_call_f32, bs_call_f64, bs_put_f32, bs_put_f64, call_delta_f32, call_delta_f64,
+    put_delta_f32, put_delta_f64, vega_f32, vega_f64, gamma_f32, gamma_f64, Greeks, OptionDir,
+};
+pub use bs_single::{f32_impl as bs_single_f32, f64_impl as bs_single_f64};

@@ -15,7 +15,8 @@ name = "black_scholes_pricer"
 
 [dependencies]
 bytemuck = "^1"
-wide = "0.7"
+num-traits = "0.2"
+wide = { version = "0.7.33", features = ["std"] }
 
 [profile.dev]
 opt-level = 0
